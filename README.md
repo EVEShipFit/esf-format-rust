@@ -165,7 +165,8 @@ fn entry(type_id: u32, flag: &str) -> esf::Entry {
 A flag that is not inside a ship, like `Hangar`, gives `None`; the example puts
 those items in the cargo hold.
 
-Only a ship, structure or container can be a fit's hull. Check
+Only a ship, structure or container can be a fit's hull; a deployable, like a
+Mobile Siphon Unit, counts as a container. Check
 `catalog.type_by_id(type_id).is_some_and(|t| t.kind.can_be_hull())` before you
 use a type as one.
 
