@@ -12,6 +12,7 @@ const CATEGORY_MODULE: u32 = 7;
 const CATEGORY_CHARGE: u32 = 8;
 const CATEGORY_DRONE: u32 = 18;
 const CATEGORY_IMPLANT: u32 = 20;
+const CATEGORY_DEPLOYABLE: u32 = 22;
 const CATEGORY_SUBSYSTEM: u32 = 32;
 const CATEGORY_STRUCTURE: u32 = 65;
 const CATEGORY_STRUCTURE_MODULE: u32 = 66;
@@ -51,7 +52,7 @@ pub fn kind(category_id: u32, group_id: u32, effect_ids: impl IntoIterator<Item 
     if group_id == GROUP_SHIP_MODIFIERS {
         return Kind::Mode;
     }
-    if GROUP_CONTAINERS.contains(&group_id) {
+    if GROUP_CONTAINERS.contains(&group_id) || category_id == CATEGORY_DEPLOYABLE {
         return Kind::Container;
     }
     if group_id == GROUP_BOOSTER {
@@ -190,10 +191,11 @@ mod tests {
 
     #[test]
     fn kinds() {
-        let cases: [(&str, u32, u32, &[u32], Kind); 18] = [
+        let cases: [(&str, u32, u32, &[u32], Kind); 19] = [
             ("Rifter", 6, 25, &[5779], Kind::Hull),
             ("Astrahus", 65, 1657, &[6565], Kind::Hull),
             ("Small Secure Container", 2, 340, &[649], Kind::Container),
+            ("Small Mobile Siphon Unit", 22, 1247, &[], Kind::Container),
             ("Hecate Sharpshooter Mode", 7, 1306, &[6010], Kind::Mode),
             (
                 "Tengu Defensive - Covert Reconfiguration",

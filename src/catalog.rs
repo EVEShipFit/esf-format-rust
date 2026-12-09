@@ -4,8 +4,8 @@ use crate::{Error, number};
 
 /// What a type is, which decides where it goes in a fit (esf/1 spec §5).
 ///
-/// Check the group rules first ([`Mode`](Kind::Mode), [`Container`](Kind::Container),
-/// [`Booster`](Kind::Booster)), then the category rules.
+/// Check [`Mode`](Kind::Mode), [`Container`](Kind::Container) and [`Booster`](Kind::Booster)
+/// first, then the other category rules.
 /// [`sde::kind`](crate::sde::kind) works this out from the SDE for you.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Kind {
@@ -14,7 +14,8 @@ pub enum Kind {
     /// A container that can carry another fit, like a Small Secure Container.
     ///
     /// SDE group `Cargo Container` (12), `Secure Cargo Container` (340),
-    /// `Audit Log Secure Container` (448) or `Freight Container` (649).
+    /// `Audit Log Secure Container` (448) or `Freight Container` (649), or SDE category
+    /// `Deployable` (22), like a Mobile Depot or a Mobile Siphon Unit.
     Container,
     /// A tactical mode, like the Hecate's Sharpshooter Mode: SDE group `Ship Modifiers` (1306).
     Mode,
